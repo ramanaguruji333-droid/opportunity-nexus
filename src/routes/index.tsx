@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import logoAsset from "@/assets/mtd-logo.png.asset.json";
 
@@ -14,17 +14,24 @@ type Card = {
   tone: "blue" | "orange" | "green" | "purple" | "white" | "ink";
 };
 
-const HERO_CARDS: (Card & { x: string; y: string; r: number; delay: number; scale?: number })[] = [
-  // Cards ring the outside of the hero — nothing crosses the center title.
-  { label: "Need 800T TMT Steel",   meta: "Hyderabad · ₹5.8 Cr",        tone: "blue",   x: "3%",  y: "14%", r: -6, delay: 0 },
-  { label: "Distributor Wanted",    meta: "Tamil Nadu · Exclusive",     tone: "white",  x: "20%", y: "4%",  r: 3,  delay: 1.0, scale: 0.9 },
-  { label: "Warehouse Available",   meta: "Chennai · 42,000 sq ft",     tone: "white",  x: "74%", y: "6%",  r: 5,  delay: 0.4 },
-  { label: "Factory For Sale",      meta: "Ahmedabad · 6.2 acres",      tone: "ink",    x: "86%", y: "30%", r: 4,  delay: 1.5, scale: 0.95 },
-  { label: "Tender · NH Project",   meta: "Govt · ₹132 Cr · 12d left",  tone: "orange", x: "82%", y: "68%", r: -4, delay: 0.8 },
-  { label: "Investment · ₹2–20 Cr", meta: "Industrial Growth Fund",     tone: "blue",   x: "68%", y: "86%", r: -3, delay: 0.6, scale: 0.95 },
-  { label: "Need Cement · 2,000T",  meta: "Pune · Deliver 7 days",      tone: "orange", x: "24%", y: "88%", r: -5, delay: 0.2, scale: 0.9 },
-  { label: "Raising Seed Round",    meta: "Warehouse Robotics",         tone: "white",  x: "4%",  y: "68%", r: 6,  delay: 1.2 },
+const HERO_CARDS: (Card & { x: string; y: string; r: number; delay: number })[] = [
+  // Fixed 250 × 245 cards ringing the perimeter — never cross the center.
+  { label: "Need 800T TMT Steel",   meta: "Hyderabad · ₹5.8 Cr",        tone: "blue",   x: "2%",  y: "10%", r: -6, delay: 0 },
+  { label: "Distributor Wanted",    meta: "Tamil Nadu · Exclusive",     tone: "white",  x: "22%", y: "2%",  r: 3,  delay: 1.0 },
+  { label: "Warehouse Available",   meta: "Chennai · 42,000 sq ft",     tone: "white",  x: "72%", y: "2%",  r: 5,  delay: 0.4 },
+  { label: "Factory For Sale",      meta: "Ahmedabad · 6.2 acres",      tone: "ink",    x: "auto",y: "12%", r: 4,  delay: 1.5 },
+  { label: "Tender · NH Project",   meta: "Govt · ₹132 Cr · 12d left",  tone: "orange", x: "auto",y: "auto",r: -4, delay: 0.8 },
+  { label: "Raising Seed Round",    meta: "Warehouse Robotics",         tone: "white",  x: "2%",  y: "auto",r: 6,  delay: 1.2 },
 ];
+// override right/bottom positions
+const HERO_CARD_POS: Record<string, React.CSSProperties> = {
+  "Need 800T TMT Steel":   { left: "1.5%",  top: "10%" },
+  "Distributor Wanted":    { left: "23%",   top: "2%"  },
+  "Warehouse Available":   { right: "23%",  top: "2%"  },
+  "Factory For Sale":      { right: "1.5%", top: "12%" },
+  "Tender · NH Project":   { right: "1.5%", bottom: "6%" },
+  "Raising Seed Round":    { left: "1.5%",  bottom: "6%" },
+};
 
 type Category = {
   icon: string;
