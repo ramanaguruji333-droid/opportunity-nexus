@@ -231,40 +231,41 @@ function Index() {
         </div>
 
         {/* content */}
-        <div className="relative mx-auto grid min-h-[92vh] max-w-[1400px] place-items-center px-5 py-24 sm:px-8">
+        <div className="relative mx-auto flex min-h-[calc(100vh-4rem)] max-w-[1400px] flex-col items-center justify-center px-5 py-10 sm:px-8">
           <div className="w-full text-center">
-            <div className="mx-auto mb-8 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-medium tracking-wide text-white/70 backdrop-blur">
+            <div className="mx-auto mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-medium tracking-wide text-white/70 backdrop-blur">
               <span className="h-1.5 w-1.5 rounded-full bg-brand-success" />
-              The business opportunity network · Live
+              Every scroll is a business opportunity.
             </div>
 
-            <h1 className="fade-up mx-auto max-w-5xl font-display font-black leading-[0.82] tracking-[-0.05em] text-[18vw] sm:text-[14vw] md:text-[11vw] lg:text-[10rem]">
-              <span className="block">MAKE</span>
-              <span className="block text-white/70 italic font-serif tracking-tight" style={{ fontFamily: '"Instrument Serif", ui-serif, Georgia, serif' }}>the</span>
+            <h1 className="fade-up mx-auto font-display font-black leading-[0.86] tracking-[-0.04em] text-[14vw] sm:text-[10vw] md:text-[7.5vw] lg:text-[7rem]">
+              <span className="block">
+                MAKE{" "}
+                <span
+                  className="italic font-normal text-white/75"
+                  style={{ fontFamily: '"Instrument Serif", ui-serif, Georgia, serif' }}
+                >
+                  the
+                </span>
+              </span>
               <span className="block">
                 DEAL<span className="text-brand-orange">.</span>
               </span>
             </h1>
 
-            <p className="fade-up mx-auto mt-8 max-w-xl text-sm text-white/70 sm:text-base" style={{ animationDelay: "0.15s" }}>
-              Every scroll is a business opportunity.
-              <br className="hidden sm:block" />
-              Discover customers, suppliers, tenders, investors and partnerships. One network.
-            </p>
-
-            <div className="fade-up mt-12 flex flex-col flex-wrap items-center justify-center gap-3 sm:flex-row" style={{ animationDelay: "0.35s" }}>
-              <a
-                id="enter"
-                href="#categories"
+            <div className="fade-up mt-8 flex flex-col flex-wrap items-center justify-center gap-3 sm:flex-row" style={{ animationDelay: "0.25s" }}>
+              <Link
+                to="/deals"
                 className="rounded-xl bg-brand px-7 py-4 text-[14px] font-bold tracking-wide text-white shadow-[0_20px_50px_-15px_rgba(51,92,255,0.75)] transition-colors hover:bg-brand-hover"
               >
-                Show Me Top Categories
-              </a>
+                Make the deal
+              </Link>
               <a
-                href="#feed"
+                id="enter"
+                href="#network"
                 className="rounded-xl border border-white/20 bg-white/[0.02] px-7 py-4 text-[14px] font-bold tracking-wide text-white hover:bg-white/10"
               >
-                Nah, Show Me Everything
+                Enter network
               </a>
             </div>
           </div>
