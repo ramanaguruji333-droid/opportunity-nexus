@@ -104,7 +104,7 @@ const dotClass = (tag: string) => {
 function FloatCard({
   card,
   parallax,
-  strength = 30,
+  strength = 24,
 }: {
   card: (typeof HERO_CARDS)[number];
   parallax: { x: number; y: number };
@@ -112,30 +112,36 @@ function FloatCard({
 }) {
   const tx = parallax.x * strength;
   const ty = parallax.y * strength;
+  const pos = HERO_CARD_POS[card.label] ?? { left: card.x, top: card.y };
   return (
     <div
       className="absolute float-card select-none"
       style={{
-        left: card.x,
-        top: card.y,
+        ...pos,
         // @ts-expect-error CSS var
         "--r": `${card.r}deg`,
         transform: `translate3d(${tx}px, ${ty}px, 0)`,
         animationDelay: `${card.delay}s`,
-        scale: card.scale ?? 1,
       }}
     >
       <div
-        className={`rounded-2xl border px-4 py-3 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.6)] backdrop-blur-md ${toneClass(
+        className={`flex flex-col justify-between rounded-2xl border px-5 py-4 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.6)] backdrop-blur-md ${toneClass(
           card.tone,
         )}`}
-        style={{ transform: `rotate(${card.r}deg)` }}
+        style={{ transform: `rotate(${card.r}deg)`, width: 250, height: 245 }}
       >
-        <div className="text-[11px] font-semibold uppercase tracking-[0.14em] opacity-80">
-          Opportunity
+        <div>
+          <div className="text-[11px] font-semibold uppercase tracking-[0.16em] opacity-80">
+            Opportunity
+          </div>
+          <div className="mt-3 text-lg font-bold leading-tight">{card.label}</div>
         </div>
-        <div className="mt-1 text-sm font-semibold sm:text-base">{card.label}</div>
-        <div className="mt-0.5 text-[11px] opacity-80 sm:text-xs">{card.meta}</div>
+        <div>
+          <div className="text-[12px] opacity-80">{card.meta}</div>
+          <div className="mt-3 inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.14em] opacity-90">
+            View · Live
+          </div>
+        </div>
       </div>
     </div>
   );
