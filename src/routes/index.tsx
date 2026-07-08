@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
+import logoAsset from "@/assets/mtd-logo.png.asset.json";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -10,31 +11,41 @@ export const Route = createFileRoute("/")({
 type Card = {
   label: string;
   meta: string;
-  tone: "blue" | "amber" | "green" | "purple" | "white" | "ink";
+  tone: "blue" | "orange" | "green" | "purple" | "white" | "ink";
 };
 
 const HERO_CARDS: (Card & { x: string; y: string; r: number; delay: number; scale?: number })[] = [
-  { label: "Need 800T TMT Steel",   meta: "Hyderabad · ₹5.8 Cr",       tone: "blue",   x: "6%",  y: "18%", r: -6, delay: 0 },
-  { label: "Warehouse Available",   meta: "Chennai · 42,000 sq ft",     tone: "white",  x: "72%", y: "12%", r: 5,  delay: 0.4 },
-  { label: "Tender · NH Project",   meta: "Govt · ₹132 Cr · 12d left",  tone: "amber",  x: "80%", y: "62%", r: -4, delay: 0.8 },
-  { label: "Raising Seed Round",    meta: "Warehouse Robotics",         tone: "green",  x: "10%", y: "66%", r: 6,  delay: 1.2 },
-  { label: "Investment · ₹2–20 Cr", meta: "Industrial Growth Fund",     tone: "purple", x: "60%", y: "78%", r: -3, delay: 0.6 },
-  { label: "Distributor Wanted",    meta: "Tamil Nadu · Exclusive",     tone: "white",  x: "26%", y: "8%",  r: 3,  delay: 1.0, scale: 0.9 },
-  { label: "Need Cement · 2,000T",  meta: "Pune · Deliver 7 days",      tone: "blue",   x: "44%", y: "82%", r: -5, delay: 0.2, scale: 0.9 },
-  { label: "Factory For Sale",      meta: "Ahmedabad · 6.2 acres",      tone: "ink",    x: "88%", y: "36%", r: 4,  delay: 1.5, scale: 0.9 },
+  // Cards ring the outside of the hero — nothing crosses the center title.
+  { label: "Need 800T TMT Steel",   meta: "Hyderabad · ₹5.8 Cr",        tone: "blue",   x: "3%",  y: "14%", r: -6, delay: 0 },
+  { label: "Distributor Wanted",    meta: "Tamil Nadu · Exclusive",     tone: "white",  x: "20%", y: "4%",  r: 3,  delay: 1.0, scale: 0.9 },
+  { label: "Warehouse Available",   meta: "Chennai · 42,000 sq ft",     tone: "white",  x: "74%", y: "6%",  r: 5,  delay: 0.4 },
+  { label: "Factory For Sale",      meta: "Ahmedabad · 6.2 acres",      tone: "ink",    x: "86%", y: "30%", r: 4,  delay: 1.5, scale: 0.95 },
+  { label: "Tender · NH Project",   meta: "Govt · ₹132 Cr · 12d left",  tone: "orange", x: "82%", y: "68%", r: -4, delay: 0.8 },
+  { label: "Investment · ₹2–20 Cr", meta: "Industrial Growth Fund",     tone: "blue",   x: "68%", y: "86%", r: -3, delay: 0.6, scale: 0.95 },
+  { label: "Need Cement · 2,000T",  meta: "Pune · Deliver 7 days",      tone: "orange", x: "24%", y: "88%", r: -5, delay: 0.2, scale: 0.9 },
+  { label: "Raising Seed Round",    meta: "Warehouse Robotics",         tone: "white",  x: "4%",  y: "68%", r: 6,  delay: 1.2 },
 ];
 
-const OPPORTUNITIES = [
-  { n: "01", tag: "Requirement",  title: "800 tons of TMT steel, delivered in 8 days",         who: "ABC Infrastructure · Hyderabad", value: "₹5.8 Cr" },
-  { n: "02", tag: "Tender",       title: "National Highway package open for bids",             who: "Ministry of Road Transport",     value: "₹132 Cr" },
-  { n: "03", tag: "Supplier",     title: "MS plates, GI pipes and TMT bars at 25,000T / mo",   who: "Prime Steel Industries",         value: "Verified" },
-  { n: "04", tag: "Investment",   title: "Growth cheque for manufacturing, climate and AI",    who: "Industrial Growth Fund",         value: "₹2–20 Cr" },
-  { n: "05", tag: "Warehouse",    title: "42,000 sq ft warehouse available on long lease",     who: "Chennai · Grade A",              value: "Lease" },
-  { n: "06", tag: "Partnership",  title: "Exclusive distributor wanted across Tamil Nadu",     who: "FMCG · 8 SKUs",                  value: "3-yr deal" },
-  { n: "07", tag: "Startup",      title: "Warehouse robotics looking for pilot customers",     who: "Series-A ready",                 value: "Pilot" },
-  { n: "08", tag: "Export",       title: "Buyer in UAE for spices, monthly repeat orders",     who: "Verified importer · Dubai",      value: "USD 180K/mo" },
-  { n: "09", tag: "Factory",      title: "Turnkey pharma factory for sale, USFDA compliant",   who: "Ahmedabad · 6.2 acres",          value: "Asking ₹94 Cr" },
-  { n: "10", tag: "Government",   title: "PLI scheme window opens for electronics assembly",   who: "MeitY · India",                  value: "₹1,700 Cr pool" },
+type Category = {
+  icon: string;
+  name: string;
+  blurb: string;
+  items: string[];
+  tone: "white" | "blue" | "orange" | "ink";
+  size: "sq" | "wide";
+};
+
+const CATEGORIES: Category[] = [
+  { icon: "🏭", name: "Requirements",             blurb: "Businesses looking to buy products or services.",              items: ["Need 500 Tons Steel", "Need Packaging Supplier", "Need Transport Partner"],                                tone: "white",  size: "wide" },
+  { icon: "📦", name: "Suppliers",                blurb: "Manufacturers, wholesalers, distributors and service providers.", items: ["Cement Manufacturer", "Steel Supplier", "Bulk Chemical Supplier"],                                    tone: "blue",   size: "sq"   },
+  { icon: "📑", name: "Tenders",                  blurb: "Government and private tenders.",                              items: ["Government Projects", "Corporate Procurement", "Infrastructure Contracts"],                          tone: "ink",    size: "sq"   },
+  { icon: "💰", name: "Investments",              blurb: "Investment opportunities and fundraising.",                    items: ["Startup Funding", "Business Expansion", "Angel & VC Deals"],                                          tone: "orange", size: "wide" },
+  { icon: "🤝", name: "Partnerships",             blurb: "Business collaborations.",                                     items: ["Distributor Wanted", "Franchise Opportunity", "Manufacturing Partner", "Joint Venture"],              tone: "blue",   size: "wide" },
+  { icon: "🚀", name: "Startups",                 blurb: "Startup ecosystem.",                                           items: ["Startup Launches", "MVP Demo", "Hiring Co-founders", "Pilot Customers"],                             tone: "white",  size: "sq"   },
+  { icon: "🌍", name: "Trade",                    blurb: "Import, export and international business.",                   items: ["Export Opportunities", "Import Requests", "Global Buyers", "Trade Leads"],                            tone: "orange", size: "sq"   },
+  { icon: "🏢", name: "Properties & Infrastructure", blurb: "Industrial and commercial assets.",                         items: ["Factory for Sale", "Warehouse Lease", "Industrial Land", "Office Space"],                             tone: "white",  size: "sq"   },
+  { icon: "⚙️", name: "Machinery & Equipment",    blurb: "Industrial equipment marketplace.",                            items: ["Used Machinery", "CNC Machines", "Heavy Equipment", "Plant Machinery"],                              tone: "ink",    size: "wide" },
+  { icon: "💼", name: "Services",                 blurb: "Professional and industrial services.",                        items: ["Logistics", "Construction", "Marketing", "Software Development", "Finance & Legal", "HR & Recruitment"], tone: "blue",   size: "wide" },
 ];
 
 // ------------- primitives -------------
@@ -42,7 +53,7 @@ const OPPORTUNITIES = [
 const toneClass = (t: Card["tone"]) => {
   switch (t) {
     case "blue":   return "bg-brand text-white border-brand";
-    case "amber":  return "bg-brand-warning text-brand-ink border-brand-warning";
+    case "orange": return "bg-brand-orange text-white border-brand-orange";
     case "green":  return "bg-brand-success text-white border-brand-success";
     case "purple": return "bg-brand-purple text-white border-brand-purple";
     case "ink":    return "bg-brand-ink text-white border-white/10";
@@ -50,10 +61,25 @@ const toneClass = (t: Card["tone"]) => {
   }
 };
 
+const catToneClass = (t: Category["tone"]) => {
+  switch (t) {
+    case "blue":   return "bg-brand text-white";
+    case "orange": return "bg-brand-orange text-white";
+    case "ink":    return "bg-[#1a1a1a] text-white";
+    default:       return "bg-white text-brand-ink";
+  }
+};
+
+const catChipClass = (t: Category["tone"]) => {
+  return t === "white"
+    ? "bg-black/5 text-brand-ink"
+    : "bg-white/15 text-white";
+};
+
 const dotClass = (tag: string) => {
   const map: Record<string, string> = {
     Requirement: "bg-brand",
-    Tender: "bg-brand-warning",
+    Tender: "bg-brand-orange",
     Supplier: "bg-white ring-1 ring-white/40",
     Investment: "bg-brand-purple",
     Warehouse: "bg-brand-muted",
@@ -61,7 +87,7 @@ const dotClass = (tag: string) => {
     Startup: "bg-brand-success",
     Export: "bg-[oklch(0.68_0.16_20)]",
     Factory: "bg-brand-ink ring-1 ring-white/30",
-    Government: "bg-brand-warning",
+    Government: "bg-brand-orange",
   };
   return map[tag] ?? "bg-white";
 };
@@ -113,7 +139,6 @@ function FloatCard({
 function Index() {
   const heroRef = useRef<HTMLDivElement | null>(null);
   const [parallax, setParallax] = useState({ x: 0, y: 0 });
-  const [revealed, setRevealed] = useState(false);
 
   useEffect(() => {
     const el = heroRef.current;
@@ -139,13 +164,11 @@ function Index() {
       <header className="sticky top-0 z-40 border-b border-white/5 bg-brand-ink/70 backdrop-blur-md">
         <div className="mx-auto flex h-14 max-w-[1400px] items-center justify-between px-5 sm:h-16 sm:px-8">
           <a href="#home" className="flex items-center gap-2">
-            <span className="grid h-7 w-7 place-items-center rounded-md bg-brand text-white">
-              <span className="text-[13px] font-black">M</span>
-            </span>
-            <span className="text-[13px] font-semibold tracking-[0.18em]">MAKE·THE·DEAL</span>
+            <img src={logoAsset.url} alt="MAKE THE DEAL" className="h-8 w-8 object-contain" />
+            <span className="text-[13px] font-semibold tracking-[0.18em] font-display">MAKE·THE·DEAL</span>
           </a>
           <nav className="hidden items-center gap-8 text-[13px] text-white/70 md:flex">
-            <a href="#opportunities" className="hover:text-white">Opportunities</a>
+            <a href="#categories" className="hover:text-white">Categories</a>
             <a href="#network" className="hover:text-white">Network</a>
             <a href="#trust" className="hover:text-white">Trust</a>
             <a href="#feed" className="hover:text-white">Feed</a>
@@ -202,8 +225,12 @@ function Index() {
               The business opportunity network · Live
             </div>
 
-            <h1 className="fade-up mx-auto max-w-5xl text-[16vw] font-black leading-[0.86] tracking-[-0.04em] sm:text-[13vw] md:text-[10vw] lg:text-[9rem]">
-              MAKE<br />THE<br />DEAL<span className="text-brand">.</span>
+            <h1 className="fade-up mx-auto max-w-5xl font-display font-black leading-[0.82] tracking-[-0.05em] text-[18vw] sm:text-[14vw] md:text-[11vw] lg:text-[10rem]">
+              <span className="block">MAKE</span>
+              <span className="block text-white/70 italic font-serif tracking-tight" style={{ fontFamily: '"Instrument Serif", ui-serif, Georgia, serif' }}>the</span>
+              <span className="block">
+                DEAL<span className="text-brand-orange">.</span>
+              </span>
             </h1>
 
             <p className="fade-up mx-auto mt-8 max-w-xl text-sm text-white/70 sm:text-base" style={{ animationDelay: "0.15s" }}>
@@ -212,61 +239,19 @@ function Index() {
               Discover customers, suppliers, tenders, investors and partnerships. One network.
             </p>
 
-            {/* Reveal patch */}
-            <div className="fade-up mt-12 grid place-items-center" style={{ animationDelay: "0.3s" }}>
-              <button
-                onClick={() => setRevealed((v) => !v)}
-                className="group relative h-40 w-40 sm:h-48 sm:w-48"
-                aria-label="Reveal your first opportunity"
-              >
-                <span
-                  className={`absolute inset-0 grid place-items-center rounded-[22px] bg-brand text-white shadow-[0_30px_80px_-20px_rgba(51,92,255,0.7)] transition-all duration-500 ${
-                    revealed ? "scale-90 opacity-0" : "scale-100 opacity-100"
-                  }`}
-                  style={{
-                    clipPath:
-                      "polygon(0% 4%,6% 0%,12% 4%,18% 0%,24% 4%,30% 0%,36% 4%,42% 0%,48% 4%,54% 0%,60% 4%,66% 0%,72% 4%,78% 0%,84% 4%,90% 0%,96% 4%,100% 8%,96% 14%,100% 20%,96% 26%,100% 32%,96% 38%,100% 44%,96% 50%,100% 56%,96% 62%,100% 68%,96% 74%,100% 80%,96% 86%,100% 92%,96% 98%,90% 100%,84% 96%,78% 100%,72% 96%,66% 100%,60% 96%,54% 100%,48% 96%,42% 100%,36% 96%,30% 100%,24% 96%,18% 100%,12% 96%,6% 100%,0% 96%,4% 90%,0% 84%,4% 78%,0% 72%,4% 66%,0% 60%,4% 54%,0% 48%,4% 42%,0% 36%,4% 30%,0% 24%,4% 18%,0% 12%)",
-                  }}
-                >
-                  <div className="flex flex-col items-center gap-2">
-                    <span className="text-[10px] font-semibold uppercase tracking-[0.22em] opacity-80">Tap to reveal</span>
-                    <span className="text-lg font-black tracking-tight">Your first deal</span>
-                  </div>
-                </span>
-                <span
-                  className={`absolute inset-0 grid place-items-center rounded-[22px] border border-white/10 bg-white/[0.03] backdrop-blur-md transition-all duration-500 ${
-                    revealed ? "scale-100 opacity-100" : "scale-110 opacity-0"
-                  }`}
-                >
-                  <div className="p-4 text-left">
-                    <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-warning">
-                      Tender · 12d left
-                    </div>
-                    <div className="mt-2 text-sm font-semibold leading-tight">
-                      National Highway package
-                    </div>
-                    <div className="mt-1 text-[11px] text-white/60">MoRTH · ₹132 Cr</div>
-                    <div className="mt-3 inline-flex items-center rounded-full bg-white px-3 py-1 text-[10px] font-semibold text-brand-ink">
-                      View deal →
-                    </div>
-                  </div>
-                </span>
-              </button>
-            </div>
-
-            <div className="fade-up mt-10 flex flex-wrap items-center justify-center gap-3" style={{ animationDelay: "0.45s" }}>
+            <div className="fade-up mt-12 flex flex-col flex-wrap items-center justify-center gap-3 sm:flex-row" style={{ animationDelay: "0.35s" }}>
               <a
                 id="enter"
-                href="#opportunities"
-                className="rounded-full bg-brand px-6 py-3 text-[13px] font-semibold text-white shadow-[0_20px_50px_-15px_rgba(51,92,255,0.75)] transition-colors hover:bg-brand-hover"
+                href="#categories"
+                className="rounded-xl bg-brand px-7 py-4 text-[14px] font-bold tracking-wide text-white shadow-[0_20px_50px_-15px_rgba(51,92,255,0.75)] transition-colors hover:bg-brand-hover"
               >
-                ENTER NETWORK
+                Show Me Top Categories
               </a>
               <a
-                href="#opportunities"
-                className="rounded-full border border-white/15 bg-white/5 px-6 py-3 text-[13px] font-semibold text-white/90 hover:bg-white/10"
+                href="#feed"
+                className="rounded-xl border border-white/20 bg-white/[0.02] px-7 py-4 text-[14px] font-bold tracking-wide text-white hover:bg-white/10"
               >
-                EXPLORE OPPORTUNITIES
+                Nah, Show Me Everything
               </a>
             </div>
           </div>
@@ -307,62 +292,65 @@ function Index() {
         </div>
       </section>
 
-      {/* TOP 10 OPPORTUNITIES */}
-      <section id="opportunities" className="relative bg-brand-ink py-24 sm:py-32">
+      {/* TOP 10 CATEGORIES */}
+      <section id="categories" className="relative bg-brand-ink py-24 sm:py-32">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
           <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
             <div>
               <div className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/40">
-                Live on the network
+                Every opportunity, one network
               </div>
               <h2 className="mt-3 max-w-3xl text-[10vw] font-black leading-[0.92] tracking-[-0.03em] sm:text-6xl md:text-7xl">
                 Top 10<br />
-                <span className="text-brand">opportunities</span> this week.
+                <span className="text-brand-orange">Categories</span>.
               </h2>
             </div>
             <p className="max-w-sm text-sm text-white/60">
-              Ten real deals, hand-picked from thousands posted across MAKE THE DEAL. Scroll. Pick one. Reach the company in one tap.
+              Ten ways businesses meet on MAKE THE DEAL — from requirements and suppliers to tenders, investments and services.
             </p>
           </div>
 
-          <ol className="mt-16 divide-y divide-white/10 border-y border-white/10">
-            {OPPORTUNITIES.map((o) => (
-              <li key={o.n} className="group">
-                <a
-                  href="#feed"
-                  className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 py-6 transition-colors hover:bg-white/[0.03] sm:grid-cols-[64px_120px_minmax(0,1fr)_auto_auto] sm:gap-8 sm:py-8"
-                >
-                  <span className="text-2xl font-black tabular-nums text-white/30 sm:text-3xl">
-                    {o.n}
+          <div className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-6">
+            {CATEGORIES.map((c, i) => (
+              <a
+                key={c.name}
+                href="#feed"
+                className={`group relative overflow-hidden rounded-2xl p-6 transition-transform hover:-translate-y-1 sm:p-7 ${catToneClass(c.tone)} ${
+                  c.size === "wide" ? "md:col-span-3" : "md:col-span-2"
+                } aspect-square md:aspect-auto md:min-h-[280px]`}
+              >
+                <div className="flex items-start justify-between">
+                  <span className={`inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] ${catChipClass(c.tone)}`}>
+                    <span>{c.icon}</span>
+                    <span className="tabular-nums opacity-70">0{i + 1}</span>
                   </span>
-                  <span className="col-start-2 hidden items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/60 sm:inline-flex">
-                    <span className={`h-2 w-2 rounded-full ${dotClass(o.tag)}`} />
-                    {o.tag}
-                  </span>
-                  <div className="col-span-2 col-start-2 min-w-0 sm:col-span-1 sm:col-start-3">
-                    <div className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/60 sm:hidden">
-                      <span className={`h-2 w-2 rounded-full ${dotClass(o.tag)}`} />
-                      {o.tag}
-                    </div>
-                    <div className="mt-1 truncate text-lg font-semibold text-white transition-colors group-hover:text-brand sm:mt-0 sm:text-xl">
-                      {o.title}
-                    </div>
-                    <div className="mt-1 truncate text-[12px] text-white/50 sm:text-sm">
-                      {o.who}
-                    </div>
-                  </div>
-                  <span className="col-start-3 hidden text-right text-sm font-semibold text-white sm:col-start-4 sm:inline">
-                    {o.value}
-                  </span>
-                  <span className="col-start-3 justify-self-end text-white/40 transition-transform group-hover:translate-x-1 group-hover:text-white sm:col-start-5">
+                  <span className={`grid h-8 w-8 place-items-center rounded-full text-sm ${
+                    c.tone === "white" ? "bg-brand-ink/5 text-brand-ink" : "bg-white/15 text-white"
+                  } transition-transform group-hover:translate-x-0.5`}>
                     →
                   </span>
-                </a>
-              </li>
+                </div>
+                <h3 className="mt-5 text-2xl font-black leading-[1.05] tracking-[-0.02em] sm:text-3xl">
+                  {c.name}
+                </h3>
+                <p className={`mt-2 text-[13px] leading-snug ${c.tone === "white" ? "text-brand-ink/60" : "text-white/75"}`}>
+                  {c.blurb}
+                </p>
+                <ul className={`mt-5 flex flex-wrap gap-1.5 text-[11px] font-medium ${c.tone === "white" ? "" : ""}`}>
+                  {c.items.map((it) => (
+                    <li
+                      key={it}
+                      className={`rounded-md px-2 py-1 ${catChipClass(c.tone)}`}
+                    >
+                      {it}
+                    </li>
+                  ))}
+                </ul>
+              </a>
             ))}
-          </ol>
+          </div>
 
-          <div className="mt-10 flex justify-center">
+          <div className="mt-12 flex justify-center">
             <a
               href="#enter"
               className="rounded-full bg-white px-6 py-3 text-[13px] font-semibold text-brand-ink hover:bg-white/90"
@@ -558,10 +546,8 @@ function Index() {
           <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-6 sm:flex sm:items-end sm:justify-between">
             <div>
               <div className="flex items-center gap-2">
-                <span className="grid h-7 w-7 place-items-center rounded-md bg-brand text-white">
-                  <span className="text-[13px] font-black">M</span>
-                </span>
-                <span className="text-[13px] font-semibold tracking-[0.18em]">
+                <img src={logoAsset.url} alt="MAKE THE DEAL" className="h-8 w-8 object-contain" />
+                <span className="text-[13px] font-semibold tracking-[0.18em] font-display">
                   MAKE·THE·DEAL
                 </span>
               </div>

@@ -89,6 +89,7 @@
   --brand-purple: oklch(0.62 0.22 292);       /* #7C5CFF */
   --brand-success: oklch(0.7 0.16 165);       /* #10B981 */
   --brand-warning: oklch(0.78 0.15 75);       /* #F59E0B */
+  --brand-orange: oklch(0.72 0.19 45);        /* #FB7A1C */
   --brand-ink: oklch(0.16 0 0);               /* #111111 */
   --brand-muted: oklch(0.68 0.03 250);        /* #94A3B8 */
   --chart-1: oklch(0.646 0.222 41.116);
@@ -153,6 +154,10 @@
     font-feature-settings: "cv11", "ss01", "ss03";
     -webkit-font-smoothing: antialiased;
   }
+  .font-display {
+    font-family: "Archivo Black", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
 }
 
 @theme inline {
@@ -161,6 +166,7 @@
   --color-brand-purple: var(--brand-purple);
   --color-brand-success: var(--brand-success);
   --color-brand-warning: var(--brand-warning);
+  --color-brand-orange: var(--brand-orange);
   --color-brand-ink: var(--brand-ink);
   --color-brand-muted: var(--brand-muted);
 }
