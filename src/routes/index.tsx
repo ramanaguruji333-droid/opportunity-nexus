@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
+import logoAsset from "@/assets/mtd-logo.png.asset.json";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -10,31 +11,41 @@ export const Route = createFileRoute("/")({
 type Card = {
   label: string;
   meta: string;
-  tone: "blue" | "amber" | "green" | "purple" | "white" | "ink";
+  tone: "blue" | "orange" | "green" | "purple" | "white" | "ink";
 };
 
 const HERO_CARDS: (Card & { x: string; y: string; r: number; delay: number; scale?: number })[] = [
-  { label: "Need 800T TMT Steel",   meta: "Hyderabad · ₹5.8 Cr",       tone: "blue",   x: "6%",  y: "18%", r: -6, delay: 0 },
-  { label: "Warehouse Available",   meta: "Chennai · 42,000 sq ft",     tone: "white",  x: "72%", y: "12%", r: 5,  delay: 0.4 },
-  { label: "Tender · NH Project",   meta: "Govt · ₹132 Cr · 12d left",  tone: "amber",  x: "80%", y: "62%", r: -4, delay: 0.8 },
-  { label: "Raising Seed Round",    meta: "Warehouse Robotics",         tone: "green",  x: "10%", y: "66%", r: 6,  delay: 1.2 },
-  { label: "Investment · ₹2–20 Cr", meta: "Industrial Growth Fund",     tone: "purple", x: "60%", y: "78%", r: -3, delay: 0.6 },
-  { label: "Distributor Wanted",    meta: "Tamil Nadu · Exclusive",     tone: "white",  x: "26%", y: "8%",  r: 3,  delay: 1.0, scale: 0.9 },
-  { label: "Need Cement · 2,000T",  meta: "Pune · Deliver 7 days",      tone: "blue",   x: "44%", y: "82%", r: -5, delay: 0.2, scale: 0.9 },
-  { label: "Factory For Sale",      meta: "Ahmedabad · 6.2 acres",      tone: "ink",    x: "88%", y: "36%", r: 4,  delay: 1.5, scale: 0.9 },
+  // Cards ring the outside of the hero — nothing crosses the center title.
+  { label: "Need 800T TMT Steel",   meta: "Hyderabad · ₹5.8 Cr",        tone: "blue",   x: "3%",  y: "14%", r: -6, delay: 0 },
+  { label: "Distributor Wanted",    meta: "Tamil Nadu · Exclusive",     tone: "white",  x: "20%", y: "4%",  r: 3,  delay: 1.0, scale: 0.9 },
+  { label: "Warehouse Available",   meta: "Chennai · 42,000 sq ft",     tone: "white",  x: "74%", y: "6%",  r: 5,  delay: 0.4 },
+  { label: "Factory For Sale",      meta: "Ahmedabad · 6.2 acres",      tone: "ink",    x: "86%", y: "30%", r: 4,  delay: 1.5, scale: 0.95 },
+  { label: "Tender · NH Project",   meta: "Govt · ₹132 Cr · 12d left",  tone: "orange", x: "82%", y: "68%", r: -4, delay: 0.8 },
+  { label: "Investment · ₹2–20 Cr", meta: "Industrial Growth Fund",     tone: "blue",   x: "68%", y: "86%", r: -3, delay: 0.6, scale: 0.95 },
+  { label: "Need Cement · 2,000T",  meta: "Pune · Deliver 7 days",      tone: "orange", x: "24%", y: "88%", r: -5, delay: 0.2, scale: 0.9 },
+  { label: "Raising Seed Round",    meta: "Warehouse Robotics",         tone: "white",  x: "4%",  y: "68%", r: 6,  delay: 1.2 },
 ];
 
-const OPPORTUNITIES = [
-  { n: "01", tag: "Requirement",  title: "800 tons of TMT steel, delivered in 8 days",         who: "ABC Infrastructure · Hyderabad", value: "₹5.8 Cr" },
-  { n: "02", tag: "Tender",       title: "National Highway package open for bids",             who: "Ministry of Road Transport",     value: "₹132 Cr" },
-  { n: "03", tag: "Supplier",     title: "MS plates, GI pipes and TMT bars at 25,000T / mo",   who: "Prime Steel Industries",         value: "Verified" },
-  { n: "04", tag: "Investment",   title: "Growth cheque for manufacturing, climate and AI",    who: "Industrial Growth Fund",         value: "₹2–20 Cr" },
-  { n: "05", tag: "Warehouse",    title: "42,000 sq ft warehouse available on long lease",     who: "Chennai · Grade A",              value: "Lease" },
-  { n: "06", tag: "Partnership",  title: "Exclusive distributor wanted across Tamil Nadu",     who: "FMCG · 8 SKUs",                  value: "3-yr deal" },
-  { n: "07", tag: "Startup",      title: "Warehouse robotics looking for pilot customers",     who: "Series-A ready",                 value: "Pilot" },
-  { n: "08", tag: "Export",       title: "Buyer in UAE for spices, monthly repeat orders",     who: "Verified importer · Dubai",      value: "USD 180K/mo" },
-  { n: "09", tag: "Factory",      title: "Turnkey pharma factory for sale, USFDA compliant",   who: "Ahmedabad · 6.2 acres",          value: "Asking ₹94 Cr" },
-  { n: "10", tag: "Government",   title: "PLI scheme window opens for electronics assembly",   who: "MeitY · India",                  value: "₹1,700 Cr pool" },
+type Category = {
+  icon: string;
+  name: string;
+  blurb: string;
+  items: string[];
+  tone: "white" | "blue" | "orange" | "ink";
+  size: "sq" | "wide";
+};
+
+const CATEGORIES: Category[] = [
+  { icon: "🏭", name: "Requirements",             blurb: "Businesses looking to buy products or services.",              items: ["Need 500 Tons Steel", "Need Packaging Supplier", "Need Transport Partner"],                                tone: "white",  size: "wide" },
+  { icon: "📦", name: "Suppliers",                blurb: "Manufacturers, wholesalers, distributors and service providers.", items: ["Cement Manufacturer", "Steel Supplier", "Bulk Chemical Supplier"],                                    tone: "blue",   size: "sq"   },
+  { icon: "📑", name: "Tenders",                  blurb: "Government and private tenders.",                              items: ["Government Projects", "Corporate Procurement", "Infrastructure Contracts"],                          tone: "ink",    size: "sq"   },
+  { icon: "💰", name: "Investments",              blurb: "Investment opportunities and fundraising.",                    items: ["Startup Funding", "Business Expansion", "Angel & VC Deals"],                                          tone: "orange", size: "wide" },
+  { icon: "🤝", name: "Partnerships",             blurb: "Business collaborations.",                                     items: ["Distributor Wanted", "Franchise Opportunity", "Manufacturing Partner", "Joint Venture"],              tone: "blue",   size: "wide" },
+  { icon: "🚀", name: "Startups",                 blurb: "Startup ecosystem.",                                           items: ["Startup Launches", "MVP Demo", "Hiring Co-founders", "Pilot Customers"],                             tone: "white",  size: "sq"   },
+  { icon: "🌍", name: "Trade",                    blurb: "Import, export and international business.",                   items: ["Export Opportunities", "Import Requests", "Global Buyers", "Trade Leads"],                            tone: "orange", size: "sq"   },
+  { icon: "🏢", name: "Properties & Infrastructure", blurb: "Industrial and commercial assets.",                         items: ["Factory for Sale", "Warehouse Lease", "Industrial Land", "Office Space"],                             tone: "white",  size: "sq"   },
+  { icon: "⚙️", name: "Machinery & Equipment",    blurb: "Industrial equipment marketplace.",                            items: ["Used Machinery", "CNC Machines", "Heavy Equipment", "Plant Machinery"],                              tone: "ink",    size: "wide" },
+  { icon: "💼", name: "Services",                 blurb: "Professional and industrial services.",                        items: ["Logistics", "Construction", "Marketing", "Software Development", "Finance & Legal", "HR & Recruitment"], tone: "blue",   size: "wide" },
 ];
 
 // ------------- primitives -------------
@@ -42,7 +53,7 @@ const OPPORTUNITIES = [
 const toneClass = (t: Card["tone"]) => {
   switch (t) {
     case "blue":   return "bg-brand text-white border-brand";
-    case "amber":  return "bg-brand-warning text-brand-ink border-brand-warning";
+    case "orange": return "bg-brand-orange text-white border-brand-orange";
     case "green":  return "bg-brand-success text-white border-brand-success";
     case "purple": return "bg-brand-purple text-white border-brand-purple";
     case "ink":    return "bg-brand-ink text-white border-white/10";
@@ -50,10 +61,25 @@ const toneClass = (t: Card["tone"]) => {
   }
 };
 
+const catToneClass = (t: Category["tone"]) => {
+  switch (t) {
+    case "blue":   return "bg-brand text-white";
+    case "orange": return "bg-brand-orange text-white";
+    case "ink":    return "bg-[#1a1a1a] text-white";
+    default:       return "bg-white text-brand-ink";
+  }
+};
+
+const catChipClass = (t: Category["tone"]) => {
+  return t === "white"
+    ? "bg-black/5 text-brand-ink"
+    : "bg-white/15 text-white";
+};
+
 const dotClass = (tag: string) => {
   const map: Record<string, string> = {
     Requirement: "bg-brand",
-    Tender: "bg-brand-warning",
+    Tender: "bg-brand-orange",
     Supplier: "bg-white ring-1 ring-white/40",
     Investment: "bg-brand-purple",
     Warehouse: "bg-brand-muted",
@@ -61,7 +87,7 @@ const dotClass = (tag: string) => {
     Startup: "bg-brand-success",
     Export: "bg-[oklch(0.68_0.16_20)]",
     Factory: "bg-brand-ink ring-1 ring-white/30",
-    Government: "bg-brand-warning",
+    Government: "bg-brand-orange",
   };
   return map[tag] ?? "bg-white";
 };
