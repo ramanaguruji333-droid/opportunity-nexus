@@ -168,7 +168,7 @@ function Index() {
             <span className="text-[13px] font-semibold tracking-[0.18em] font-display">MAKE·THE·DEAL</span>
           </a>
           <nav className="hidden items-center gap-8 text-[13px] text-white/70 md:flex">
-            <a href="#opportunities" className="hover:text-white">Opportunities</a>
+            <a href="#categories" className="hover:text-white">Categories</a>
             <a href="#network" className="hover:text-white">Network</a>
             <a href="#trust" className="hover:text-white">Trust</a>
             <a href="#feed" className="hover:text-white">Feed</a>
@@ -546,10 +546,8 @@ function Index() {
           <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-6 sm:flex sm:items-end sm:justify-between">
             <div>
               <div className="flex items-center gap-2">
-                <span className="grid h-7 w-7 place-items-center rounded-md bg-brand text-white">
-                  <span className="text-[13px] font-black">M</span>
-                </span>
-                <span className="text-[13px] font-semibold tracking-[0.18em]">
+                <img src={logoAsset.url} alt="MAKE THE DEAL" className="h-8 w-8 object-contain" />
+                <span className="text-[13px] font-semibold tracking-[0.18em] font-display">
                   MAKE·THE·DEAL
                 </span>
               </div>
