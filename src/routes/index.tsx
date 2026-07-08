@@ -164,10 +164,8 @@ function Index() {
       <header className="sticky top-0 z-40 border-b border-white/5 bg-brand-ink/70 backdrop-blur-md">
         <div className="mx-auto flex h-14 max-w-[1400px] items-center justify-between px-5 sm:h-16 sm:px-8">
           <a href="#home" className="flex items-center gap-2">
-            <span className="grid h-7 w-7 place-items-center rounded-md bg-brand text-white">
-              <span className="text-[13px] font-black">M</span>
-            </span>
-            <span className="text-[13px] font-semibold tracking-[0.18em]">MAKE·THE·DEAL</span>
+            <img src={logoAsset.url} alt="MAKE THE DEAL" className="h-8 w-8 object-contain" />
+            <span className="text-[13px] font-semibold tracking-[0.18em] font-display">MAKE·THE·DEAL</span>
           </a>
           <nav className="hidden items-center gap-8 text-[13px] text-white/70 md:flex">
             <a href="#opportunities" className="hover:text-white">Opportunities</a>
@@ -227,8 +225,12 @@ function Index() {
               The business opportunity network · Live
             </div>
 
-            <h1 className="fade-up mx-auto max-w-5xl text-[16vw] font-black leading-[0.86] tracking-[-0.04em] sm:text-[13vw] md:text-[10vw] lg:text-[9rem]">
-              MAKE<br />THE<br />DEAL<span className="text-brand">.</span>
+            <h1 className="fade-up mx-auto max-w-5xl font-display font-black leading-[0.82] tracking-[-0.05em] text-[18vw] sm:text-[14vw] md:text-[11vw] lg:text-[10rem]">
+              <span className="block">MAKE</span>
+              <span className="block text-white/70 italic font-serif tracking-tight" style={{ fontFamily: '"Instrument Serif", ui-serif, Georgia, serif' }}>the</span>
+              <span className="block">
+                DEAL<span className="text-brand-orange">.</span>
+              </span>
             </h1>
 
             <p className="fade-up mx-auto mt-8 max-w-xl text-sm text-white/70 sm:text-base" style={{ animationDelay: "0.15s" }}>
@@ -237,61 +239,19 @@ function Index() {
               Discover customers, suppliers, tenders, investors and partnerships. One network.
             </p>
 
-            {/* Reveal patch */}
-            <div className="fade-up mt-12 grid place-items-center" style={{ animationDelay: "0.3s" }}>
-              <button
-                onClick={() => setRevealed((v) => !v)}
-                className="group relative h-40 w-40 sm:h-48 sm:w-48"
-                aria-label="Reveal your first opportunity"
-              >
-                <span
-                  className={`absolute inset-0 grid place-items-center rounded-[22px] bg-brand text-white shadow-[0_30px_80px_-20px_rgba(51,92,255,0.7)] transition-all duration-500 ${
-                    revealed ? "scale-90 opacity-0" : "scale-100 opacity-100"
-                  }`}
-                  style={{
-                    clipPath:
-                      "polygon(0% 4%,6% 0%,12% 4%,18% 0%,24% 4%,30% 0%,36% 4%,42% 0%,48% 4%,54% 0%,60% 4%,66% 0%,72% 4%,78% 0%,84% 4%,90% 0%,96% 4%,100% 8%,96% 14%,100% 20%,96% 26%,100% 32%,96% 38%,100% 44%,96% 50%,100% 56%,96% 62%,100% 68%,96% 74%,100% 80%,96% 86%,100% 92%,96% 98%,90% 100%,84% 96%,78% 100%,72% 96%,66% 100%,60% 96%,54% 100%,48% 96%,42% 100%,36% 96%,30% 100%,24% 96%,18% 100%,12% 96%,6% 100%,0% 96%,4% 90%,0% 84%,4% 78%,0% 72%,4% 66%,0% 60%,4% 54%,0% 48%,4% 42%,0% 36%,4% 30%,0% 24%,4% 18%,0% 12%)",
-                  }}
-                >
-                  <div className="flex flex-col items-center gap-2">
-                    <span className="text-[10px] font-semibold uppercase tracking-[0.22em] opacity-80">Tap to reveal</span>
-                    <span className="text-lg font-black tracking-tight">Your first deal</span>
-                  </div>
-                </span>
-                <span
-                  className={`absolute inset-0 grid place-items-center rounded-[22px] border border-white/10 bg-white/[0.03] backdrop-blur-md transition-all duration-500 ${
-                    revealed ? "scale-100 opacity-100" : "scale-110 opacity-0"
-                  }`}
-                >
-                  <div className="p-4 text-left">
-                    <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-warning">
-                      Tender · 12d left
-                    </div>
-                    <div className="mt-2 text-sm font-semibold leading-tight">
-                      National Highway package
-                    </div>
-                    <div className="mt-1 text-[11px] text-white/60">MoRTH · ₹132 Cr</div>
-                    <div className="mt-3 inline-flex items-center rounded-full bg-white px-3 py-1 text-[10px] font-semibold text-brand-ink">
-                      View deal →
-                    </div>
-                  </div>
-                </span>
-              </button>
-            </div>
-
-            <div className="fade-up mt-10 flex flex-wrap items-center justify-center gap-3" style={{ animationDelay: "0.45s" }}>
+            <div className="fade-up mt-12 flex flex-col flex-wrap items-center justify-center gap-3 sm:flex-row" style={{ animationDelay: "0.35s" }}>
               <a
                 id="enter"
-                href="#opportunities"
-                className="rounded-full bg-brand px-6 py-3 text-[13px] font-semibold text-white shadow-[0_20px_50px_-15px_rgba(51,92,255,0.75)] transition-colors hover:bg-brand-hover"
+                href="#categories"
+                className="rounded-xl bg-brand px-7 py-4 text-[14px] font-bold tracking-wide text-white shadow-[0_20px_50px_-15px_rgba(51,92,255,0.75)] transition-colors hover:bg-brand-hover"
               >
-                ENTER NETWORK
+                Show Me Top Categories
               </a>
               <a
-                href="#opportunities"
-                className="rounded-full border border-white/15 bg-white/5 px-6 py-3 text-[13px] font-semibold text-white/90 hover:bg-white/10"
+                href="#feed"
+                className="rounded-xl border border-white/20 bg-white/[0.02] px-7 py-4 text-[14px] font-bold tracking-wide text-white hover:bg-white/10"
               >
-                EXPLORE OPPORTUNITIES
+                Nah, Show Me Everything
               </a>
             </div>
           </div>
