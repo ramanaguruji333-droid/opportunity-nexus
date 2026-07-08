@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import logoAsset from "@/assets/mtd-logo.png.asset.json";
 
@@ -14,17 +14,24 @@ type Card = {
   tone: "blue" | "orange" | "green" | "purple" | "white" | "ink";
 };
 
-const HERO_CARDS: (Card & { x: string; y: string; r: number; delay: number; scale?: number })[] = [
-  // Cards ring the outside of the hero — nothing crosses the center title.
-  { label: "Need 800T TMT Steel",   meta: "Hyderabad · ₹5.8 Cr",        tone: "blue",   x: "3%",  y: "14%", r: -6, delay: 0 },
-  { label: "Distributor Wanted",    meta: "Tamil Nadu · Exclusive",     tone: "white",  x: "20%", y: "4%",  r: 3,  delay: 1.0, scale: 0.9 },
-  { label: "Warehouse Available",   meta: "Chennai · 42,000 sq ft",     tone: "white",  x: "74%", y: "6%",  r: 5,  delay: 0.4 },
-  { label: "Factory For Sale",      meta: "Ahmedabad · 6.2 acres",      tone: "ink",    x: "86%", y: "30%", r: 4,  delay: 1.5, scale: 0.95 },
-  { label: "Tender · NH Project",   meta: "Govt · ₹132 Cr · 12d left",  tone: "orange", x: "82%", y: "68%", r: -4, delay: 0.8 },
-  { label: "Investment · ₹2–20 Cr", meta: "Industrial Growth Fund",     tone: "blue",   x: "68%", y: "86%", r: -3, delay: 0.6, scale: 0.95 },
-  { label: "Need Cement · 2,000T",  meta: "Pune · Deliver 7 days",      tone: "orange", x: "24%", y: "88%", r: -5, delay: 0.2, scale: 0.9 },
-  { label: "Raising Seed Round",    meta: "Warehouse Robotics",         tone: "white",  x: "4%",  y: "68%", r: 6,  delay: 1.2 },
+const HERO_CARDS: (Card & { x: string; y: string; r: number; delay: number })[] = [
+  // Fixed 250 × 245 cards ringing the perimeter — never cross the center.
+  { label: "Need 800T TMT Steel",   meta: "Hyderabad · ₹5.8 Cr",        tone: "blue",   x: "2%",  y: "10%", r: -6, delay: 0 },
+  { label: "Distributor Wanted",    meta: "Tamil Nadu · Exclusive",     tone: "white",  x: "22%", y: "2%",  r: 3,  delay: 1.0 },
+  { label: "Warehouse Available",   meta: "Chennai · 42,000 sq ft",     tone: "white",  x: "72%", y: "2%",  r: 5,  delay: 0.4 },
+  { label: "Factory For Sale",      meta: "Ahmedabad · 6.2 acres",      tone: "ink",    x: "auto",y: "12%", r: 4,  delay: 1.5 },
+  { label: "Tender · NH Project",   meta: "Govt · ₹132 Cr · 12d left",  tone: "orange", x: "auto",y: "auto",r: -4, delay: 0.8 },
+  { label: "Raising Seed Round",    meta: "Warehouse Robotics",         tone: "white",  x: "2%",  y: "auto",r: 6,  delay: 1.2 },
 ];
+// override right/bottom positions
+const HERO_CARD_POS: Record<string, React.CSSProperties> = {
+  "Need 800T TMT Steel":   { left: "1.5%",  top: "10%" },
+  "Distributor Wanted":    { left: "23%",   top: "2%"  },
+  "Warehouse Available":   { right: "23%",  top: "2%"  },
+  "Factory For Sale":      { right: "1.5%", top: "12%" },
+  "Tender · NH Project":   { right: "1.5%", bottom: "6%" },
+  "Raising Seed Round":    { left: "1.5%",  bottom: "6%" },
+};
 
 type Category = {
   icon: string;
@@ -36,16 +43,16 @@ type Category = {
 };
 
 const CATEGORIES: Category[] = [
-  { icon: "🏭", name: "Requirements",             blurb: "Businesses looking to buy products or services.",              items: ["Need 500 Tons Steel", "Need Packaging Supplier", "Need Transport Partner"],                                tone: "white",  size: "wide" },
-  { icon: "📦", name: "Suppliers",                blurb: "Manufacturers, wholesalers, distributors and service providers.", items: ["Cement Manufacturer", "Steel Supplier", "Bulk Chemical Supplier"],                                    tone: "blue",   size: "sq"   },
-  { icon: "📑", name: "Tenders",                  blurb: "Government and private tenders.",                              items: ["Government Projects", "Corporate Procurement", "Infrastructure Contracts"],                          tone: "ink",    size: "sq"   },
-  { icon: "💰", name: "Investments",              blurb: "Investment opportunities and fundraising.",                    items: ["Startup Funding", "Business Expansion", "Angel & VC Deals"],                                          tone: "orange", size: "wide" },
-  { icon: "🤝", name: "Partnerships",             blurb: "Business collaborations.",                                     items: ["Distributor Wanted", "Franchise Opportunity", "Manufacturing Partner", "Joint Venture"],              tone: "blue",   size: "wide" },
-  { icon: "🚀", name: "Startups",                 blurb: "Startup ecosystem.",                                           items: ["Startup Launches", "MVP Demo", "Hiring Co-founders", "Pilot Customers"],                             tone: "white",  size: "sq"   },
-  { icon: "🌍", name: "Trade",                    blurb: "Import, export and international business.",                   items: ["Export Opportunities", "Import Requests", "Global Buyers", "Trade Leads"],                            tone: "orange", size: "sq"   },
-  { icon: "🏢", name: "Properties & Infrastructure", blurb: "Industrial and commercial assets.",                         items: ["Factory for Sale", "Warehouse Lease", "Industrial Land", "Office Space"],                             tone: "white",  size: "sq"   },
-  { icon: "⚙️", name: "Machinery & Equipment",    blurb: "Industrial equipment marketplace.",                            items: ["Used Machinery", "CNC Machines", "Heavy Equipment", "Plant Machinery"],                              tone: "ink",    size: "wide" },
-  { icon: "💼", name: "Services",                 blurb: "Professional and industrial services.",                        items: ["Logistics", "Construction", "Marketing", "Software Development", "Finance & Legal", "HR & Recruitment"], tone: "blue",   size: "wide" },
+  { icon: "🏭", name: "Requirements",                blurb: "Businesses looking to buy products or services.",              items: ["Need 500 Tons Steel", "Packaging Supplier", "Transport Partner"],                                     tone: "white",  size: "sq"   },
+  { icon: "📦", name: "Suppliers",                   blurb: "Manufacturers, wholesalers, distributors and service providers.", items: ["Cement Manufacturer", "Steel Supplier", "Bulk Chemical Supplier"],                                    tone: "blue",   size: "wide" },
+  { icon: "📑", name: "Tenders",                     blurb: "Government and private tenders.",                              items: ["Government Projects", "Corporate Procurement", "Infrastructure"],                                     tone: "ink",    size: "wide" },
+  { icon: "💰", name: "Investments",                 blurb: "Investment opportunities and fundraising.",                    items: ["Startup Funding", "Business Expansion", "Angel & VC"],                                                tone: "orange", size: "sq"   },
+  { icon: "🤝", name: "Partnerships",                blurb: "Business collaborations and joint ventures.",                  items: ["Distributor", "Franchise", "Manufacturing"],                                                          tone: "blue",   size: "sq"   },
+  { icon: "🚀", name: "Startups",                    blurb: "Startup ecosystem, MVP demos and pilot customers.",            items: ["Launches", "MVP Demo", "Co-founders", "Pilot"],                                                       tone: "white",  size: "wide" },
+  { icon: "🌍", name: "Trade",                       blurb: "Import, export and international business leads.",             items: ["Export Ops", "Import Requests", "Global Buyers", "Trade Leads"],                                      tone: "orange", size: "wide" },
+  { icon: "🏢", name: "Properties & Infra",          blurb: "Industrial and commercial assets across India.",               items: ["Factory Sale", "Warehouse Lease", "Industrial Land", "Office Space"],                                 tone: "white",  size: "wide" },
+  { icon: "⚙️", name: "Machinery",                   blurb: "Industrial equipment marketplace.",                            items: ["Used Machinery", "CNC", "Heavy Equipment"],                                                           tone: "ink",    size: "sq"   },
+  { icon: "💼", name: "Services",                    blurb: "Professional and industrial services.",                        items: ["Logistics", "Construction", "Marketing", "Software"],                                                 tone: "blue",   size: "sq"   },
 ];
 
 // ------------- primitives -------------
@@ -97,7 +104,7 @@ const dotClass = (tag: string) => {
 function FloatCard({
   card,
   parallax,
-  strength = 30,
+  strength = 24,
 }: {
   card: (typeof HERO_CARDS)[number];
   parallax: { x: number; y: number };
@@ -105,30 +112,36 @@ function FloatCard({
 }) {
   const tx = parallax.x * strength;
   const ty = parallax.y * strength;
+  const pos = HERO_CARD_POS[card.label] ?? { left: card.x, top: card.y };
   return (
     <div
       className="absolute float-card select-none"
       style={{
-        left: card.x,
-        top: card.y,
+        ...pos,
         // @ts-expect-error CSS var
         "--r": `${card.r}deg`,
         transform: `translate3d(${tx}px, ${ty}px, 0)`,
         animationDelay: `${card.delay}s`,
-        scale: card.scale ?? 1,
       }}
     >
       <div
-        className={`rounded-2xl border px-4 py-3 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.6)] backdrop-blur-md ${toneClass(
+        className={`flex flex-col justify-between rounded-2xl border px-5 py-4 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.6)] backdrop-blur-md ${toneClass(
           card.tone,
         )}`}
-        style={{ transform: `rotate(${card.r}deg)` }}
+        style={{ transform: `rotate(${card.r}deg)`, width: 250, height: 245 }}
       >
-        <div className="text-[11px] font-semibold uppercase tracking-[0.14em] opacity-80">
-          Opportunity
+        <div>
+          <div className="text-[11px] font-semibold uppercase tracking-[0.16em] opacity-80">
+            Opportunity
+          </div>
+          <div className="mt-3 text-lg font-bold leading-tight">{card.label}</div>
         </div>
-        <div className="mt-1 text-sm font-semibold sm:text-base">{card.label}</div>
-        <div className="mt-0.5 text-[11px] opacity-80 sm:text-xs">{card.meta}</div>
+        <div>
+          <div className="text-[12px] opacity-80">{card.meta}</div>
+          <div className="mt-3 inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.14em] opacity-90">
+            View · Live
+          </div>
+        </div>
       </div>
     </div>
   );
@@ -163,12 +176,12 @@ function Index() {
       {/* NAV */}
       <header className="sticky top-0 z-40 border-b border-white/5 bg-brand-ink/70 backdrop-blur-md">
         <div className="mx-auto flex h-14 max-w-[1400px] items-center justify-between px-5 sm:h-16 sm:px-8">
-          <a href="#home" className="flex items-center gap-2">
-            <img src={logoAsset.url} alt="MAKE THE DEAL" className="h-8 w-8 object-contain" />
-            <span className="text-[13px] font-semibold tracking-[0.18em] font-display">MAKE·THE·DEAL</span>
+          <a href="#home" className="flex items-center gap-3">
+            <img src={logoAsset.url} alt="MAKE THE DEAL" className="h-12 w-12 object-contain" />
+            <span className="text-[15px] font-semibold tracking-[0.18em] font-display">MAKE·THE·DEAL</span>
           </a>
           <nav className="hidden items-center gap-8 text-[13px] text-white/70 md:flex">
-            <a href="#categories" className="hover:text-white">Categories</a>
+            <Link to="/deals" className="hover:text-white">Deals</Link>
             <a href="#network" className="hover:text-white">Network</a>
             <a href="#trust" className="hover:text-white">Trust</a>
             <a href="#feed" className="hover:text-white">Feed</a>
@@ -218,40 +231,41 @@ function Index() {
         </div>
 
         {/* content */}
-        <div className="relative mx-auto grid min-h-[92vh] max-w-[1400px] place-items-center px-5 py-24 sm:px-8">
+        <div className="relative mx-auto flex min-h-[calc(100vh-4rem)] max-w-[1400px] flex-col items-center justify-center px-5 py-10 sm:px-8">
           <div className="w-full text-center">
-            <div className="mx-auto mb-8 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-medium tracking-wide text-white/70 backdrop-blur">
+            <div className="mx-auto mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-medium tracking-wide text-white/70 backdrop-blur">
               <span className="h-1.5 w-1.5 rounded-full bg-brand-success" />
-              The business opportunity network · Live
+              Every scroll is a business opportunity.
             </div>
 
-            <h1 className="fade-up mx-auto max-w-5xl font-display font-black leading-[0.82] tracking-[-0.05em] text-[18vw] sm:text-[14vw] md:text-[11vw] lg:text-[10rem]">
-              <span className="block">MAKE</span>
-              <span className="block text-white/70 italic font-serif tracking-tight" style={{ fontFamily: '"Instrument Serif", ui-serif, Georgia, serif' }}>the</span>
+            <h1 className="fade-up mx-auto font-display font-black leading-[0.86] tracking-[-0.04em] text-[14vw] sm:text-[10vw] md:text-[7.5vw] lg:text-[7rem]">
+              <span className="block">
+                MAKE{" "}
+                <span
+                  className="italic font-normal text-white/75"
+                  style={{ fontFamily: '"Instrument Serif", ui-serif, Georgia, serif' }}
+                >
+                  the
+                </span>
+              </span>
               <span className="block">
                 DEAL<span className="text-brand-orange">.</span>
               </span>
             </h1>
 
-            <p className="fade-up mx-auto mt-8 max-w-xl text-sm text-white/70 sm:text-base" style={{ animationDelay: "0.15s" }}>
-              Every scroll is a business opportunity.
-              <br className="hidden sm:block" />
-              Discover customers, suppliers, tenders, investors and partnerships. One network.
-            </p>
-
-            <div className="fade-up mt-12 flex flex-col flex-wrap items-center justify-center gap-3 sm:flex-row" style={{ animationDelay: "0.35s" }}>
-              <a
-                id="enter"
-                href="#categories"
+            <div className="fade-up mt-8 flex flex-col flex-wrap items-center justify-center gap-3 sm:flex-row" style={{ animationDelay: "0.25s" }}>
+              <Link
+                to="/deals"
                 className="rounded-xl bg-brand px-7 py-4 text-[14px] font-bold tracking-wide text-white shadow-[0_20px_50px_-15px_rgba(51,92,255,0.75)] transition-colors hover:bg-brand-hover"
               >
-                Show Me Top Categories
-              </a>
+                Make the deal
+              </Link>
               <a
-                href="#feed"
+                id="enter"
+                href="#network"
                 className="rounded-xl border border-white/20 bg-white/[0.02] px-7 py-4 text-[14px] font-bold tracking-wide text-white hover:bg-white/10"
               >
-                Nah, Show Me Everything
+                Enter network
               </a>
             </div>
           </div>
@@ -310,14 +324,17 @@ function Index() {
             </p>
           </div>
 
-          <div className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-6">
+          <div className="mt-14 flex flex-wrap justify-center gap-4">
             {CATEGORIES.map((c, i) => (
-              <a
+              <Link
                 key={c.name}
-                href="#feed"
-                className={`group relative overflow-hidden rounded-2xl p-6 transition-transform hover:-translate-y-1 sm:p-7 ${catToneClass(c.tone)} ${
-                  c.size === "wide" ? "md:col-span-3" : "md:col-span-2"
-                } aspect-square md:aspect-auto md:min-h-[280px]`}
+                to="/deals"
+                className={`group relative flex shrink-0 flex-col overflow-hidden rounded-2xl p-5 transition-transform hover:-translate-y-1 ${catToneClass(c.tone)}`}
+                style={{
+                  width: c.size === "wide" ? 430 : 250,
+                  height: c.size === "wide" ? 180 : 245,
+                  maxWidth: "100%",
+                }}
               >
                 <div className="flex items-start justify-between">
                   <span className={`inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] ${catChipClass(c.tone)}`}>
@@ -330,34 +347,40 @@ function Index() {
                     →
                   </span>
                 </div>
-                <h3 className="mt-5 text-2xl font-black leading-[1.05] tracking-[-0.02em] sm:text-3xl">
+                <h3 className="mt-3 text-xl font-black leading-[1.05] tracking-[-0.02em] sm:text-2xl">
                   {c.name}
                 </h3>
-                <p className={`mt-2 text-[13px] leading-snug ${c.tone === "white" ? "text-brand-ink/60" : "text-white/75"}`}>
+                <p className={`mt-1.5 line-clamp-2 text-[12px] leading-snug ${c.tone === "white" ? "text-brand-ink/60" : "text-white/75"}`}>
                   {c.blurb}
                 </p>
-                <ul className={`mt-5 flex flex-wrap gap-1.5 text-[11px] font-medium ${c.tone === "white" ? "" : ""}`}>
-                  {c.items.map((it) => (
-                    <li
-                      key={it}
-                      className={`rounded-md px-2 py-1 ${catChipClass(c.tone)}`}
-                    >
-                      {it}
-                    </li>
-                  ))}
-                </ul>
-              </a>
+                {c.size === "sq" && (
+                  <ul className="mt-auto flex flex-wrap gap-1 pt-2 text-[10px] font-medium">
+                    {c.items.slice(0, 3).map((it) => (
+                      <li key={it} className={`rounded-md px-1.5 py-0.5 ${catChipClass(c.tone)}`}>{it}</li>
+                    ))}
+                  </ul>
+                )}
+              </Link>
             ))}
           </div>
 
-          <div className="mt-12 flex justify-center">
-            <a
-              href="#enter"
-              className="rounded-full bg-white px-6 py-3 text-[13px] font-semibold text-brand-ink hover:bg-white/90"
-            >
-              See all 12,480 live opportunities →
-            </a>
-          </div>
+          {/* Justified full-width rectangle */}
+          <Link
+            to="/deals"
+            className="mt-8 flex w-full flex-col items-start justify-between gap-4 rounded-2xl bg-brand p-8 text-white transition-transform hover:-translate-y-0.5 sm:flex-row sm:items-center"
+          >
+            <div>
+              <div className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/70">
+                One feed · Every opportunity
+              </div>
+              <div className="mt-2 text-2xl font-black tracking-[-0.02em] sm:text-3xl">
+                See all 12,480 live opportunities across India →
+              </div>
+            </div>
+            <span className="rounded-full bg-white px-6 py-3 text-[13px] font-semibold text-brand-ink">
+              Open the feed
+            </span>
+          </Link>
         </div>
       </section>
 
