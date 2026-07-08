@@ -292,62 +292,65 @@ function Index() {
         </div>
       </section>
 
-      {/* TOP 10 OPPORTUNITIES */}
-      <section id="opportunities" className="relative bg-brand-ink py-24 sm:py-32">
+      {/* TOP 10 CATEGORIES */}
+      <section id="categories" className="relative bg-brand-ink py-24 sm:py-32">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
           <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
             <div>
               <div className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/40">
-                Live on the network
+                Every opportunity, one network
               </div>
               <h2 className="mt-3 max-w-3xl text-[10vw] font-black leading-[0.92] tracking-[-0.03em] sm:text-6xl md:text-7xl">
                 Top 10<br />
-                <span className="text-brand">opportunities</span> this week.
+                <span className="text-brand-orange">Categories</span>.
               </h2>
             </div>
             <p className="max-w-sm text-sm text-white/60">
-              Ten real deals, hand-picked from thousands posted across MAKE THE DEAL. Scroll. Pick one. Reach the company in one tap.
+              Ten ways businesses meet on MAKE THE DEAL — from requirements and suppliers to tenders, investments and services.
             </p>
           </div>
 
-          <ol className="mt-16 divide-y divide-white/10 border-y border-white/10">
-            {OPPORTUNITIES.map((o) => (
-              <li key={o.n} className="group">
-                <a
-                  href="#feed"
-                  className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 py-6 transition-colors hover:bg-white/[0.03] sm:grid-cols-[64px_120px_minmax(0,1fr)_auto_auto] sm:gap-8 sm:py-8"
-                >
-                  <span className="text-2xl font-black tabular-nums text-white/30 sm:text-3xl">
-                    {o.n}
+          <div className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-6">
+            {CATEGORIES.map((c, i) => (
+              <a
+                key={c.name}
+                href="#feed"
+                className={`group relative overflow-hidden rounded-2xl p-6 transition-transform hover:-translate-y-1 sm:p-7 ${catToneClass(c.tone)} ${
+                  c.size === "wide" ? "md:col-span-3" : "md:col-span-2"
+                } aspect-square md:aspect-auto md:min-h-[280px]`}
+              >
+                <div className="flex items-start justify-between">
+                  <span className={`inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] ${catChipClass(c.tone)}`}>
+                    <span>{c.icon}</span>
+                    <span className="tabular-nums opacity-70">0{i + 1}</span>
                   </span>
-                  <span className="col-start-2 hidden items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/60 sm:inline-flex">
-                    <span className={`h-2 w-2 rounded-full ${dotClass(o.tag)}`} />
-                    {o.tag}
-                  </span>
-                  <div className="col-span-2 col-start-2 min-w-0 sm:col-span-1 sm:col-start-3">
-                    <div className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/60 sm:hidden">
-                      <span className={`h-2 w-2 rounded-full ${dotClass(o.tag)}`} />
-                      {o.tag}
-                    </div>
-                    <div className="mt-1 truncate text-lg font-semibold text-white transition-colors group-hover:text-brand sm:mt-0 sm:text-xl">
-                      {o.title}
-                    </div>
-                    <div className="mt-1 truncate text-[12px] text-white/50 sm:text-sm">
-                      {o.who}
-                    </div>
-                  </div>
-                  <span className="col-start-3 hidden text-right text-sm font-semibold text-white sm:col-start-4 sm:inline">
-                    {o.value}
-                  </span>
-                  <span className="col-start-3 justify-self-end text-white/40 transition-transform group-hover:translate-x-1 group-hover:text-white sm:col-start-5">
+                  <span className={`grid h-8 w-8 place-items-center rounded-full text-sm ${
+                    c.tone === "white" ? "bg-brand-ink/5 text-brand-ink" : "bg-white/15 text-white"
+                  } transition-transform group-hover:translate-x-0.5`}>
                     →
                   </span>
-                </a>
-              </li>
+                </div>
+                <h3 className="mt-5 text-2xl font-black leading-[1.05] tracking-[-0.02em] sm:text-3xl">
+                  {c.name}
+                </h3>
+                <p className={`mt-2 text-[13px] leading-snug ${c.tone === "white" ? "text-brand-ink/60" : "text-white/75"}`}>
+                  {c.blurb}
+                </p>
+                <ul className={`mt-5 flex flex-wrap gap-1.5 text-[11px] font-medium ${c.tone === "white" ? "" : ""}`}>
+                  {c.items.map((it) => (
+                    <li
+                      key={it}
+                      className={`rounded-md px-2 py-1 ${catChipClass(c.tone)}`}
+                    >
+                      {it}
+                    </li>
+                  ))}
+                </ul>
+              </a>
             ))}
-          </ol>
+          </div>
 
-          <div className="mt-10 flex justify-center">
+          <div className="mt-12 flex justify-center">
             <a
               href="#enter"
               className="rounded-full bg-white px-6 py-3 text-[13px] font-semibold text-brand-ink hover:bg-white/90"
