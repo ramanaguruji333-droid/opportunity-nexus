@@ -139,7 +139,6 @@ function FloatCard({
 function Index() {
   const heroRef = useRef<HTMLDivElement | null>(null);
   const [parallax, setParallax] = useState({ x: 0, y: 0 });
-  const [revealed, setRevealed] = useState(false);
 
   useEffect(() => {
     const el = heroRef.current;
