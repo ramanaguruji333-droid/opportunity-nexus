@@ -176,12 +176,12 @@ function Index() {
       {/* NAV */}
       <header className="sticky top-0 z-40 border-b border-white/5 bg-brand-ink/70 backdrop-blur-md">
         <div className="mx-auto flex h-14 max-w-[1400px] items-center justify-between px-5 sm:h-16 sm:px-8">
-          <a href="#home" className="flex items-center gap-2">
-            <img src={logoAsset.url} alt="MAKE THE DEAL" className="h-8 w-8 object-contain" />
-            <span className="text-[13px] font-semibold tracking-[0.18em] font-display">MAKE·THE·DEAL</span>
+          <a href="#home" className="flex items-center gap-3">
+            <img src={logoAsset.url} alt="MAKE THE DEAL" className="h-12 w-12 object-contain" />
+            <span className="text-[15px] font-semibold tracking-[0.18em] font-display">MAKE·THE·DEAL</span>
           </a>
           <nav className="hidden items-center gap-8 text-[13px] text-white/70 md:flex">
-            <a href="#categories" className="hover:text-white">Categories</a>
+            <Link to="/deals" className="hover:text-white">Deals</Link>
             <a href="#network" className="hover:text-white">Network</a>
             <a href="#trust" className="hover:text-white">Trust</a>
             <a href="#feed" className="hover:text-white">Feed</a>
