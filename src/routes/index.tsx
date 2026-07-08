@@ -324,14 +324,17 @@ function Index() {
             </p>
           </div>
 
-          <div className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-6">
+          <div className="mt-14 flex flex-wrap justify-center gap-4">
             {CATEGORIES.map((c, i) => (
-              <a
+              <Link
                 key={c.name}
-                href="#feed"
-                className={`group relative overflow-hidden rounded-2xl p-6 transition-transform hover:-translate-y-1 sm:p-7 ${catToneClass(c.tone)} ${
-                  c.size === "wide" ? "md:col-span-3" : "md:col-span-2"
-                } aspect-square md:aspect-auto md:min-h-[280px]`}
+                to="/deals"
+                className={`group relative flex shrink-0 flex-col overflow-hidden rounded-2xl p-5 transition-transform hover:-translate-y-1 ${catToneClass(c.tone)}`}
+                style={{
+                  width: c.size === "wide" ? 430 : 250,
+                  height: c.size === "wide" ? 180 : 245,
+                  maxWidth: "100%",
+                }}
               >
                 <div className="flex items-start justify-between">
                   <span className={`inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] ${catChipClass(c.tone)}`}>
@@ -344,34 +347,40 @@ function Index() {
                     →
                   </span>
                 </div>
-                <h3 className="mt-5 text-2xl font-black leading-[1.05] tracking-[-0.02em] sm:text-3xl">
+                <h3 className="mt-3 text-xl font-black leading-[1.05] tracking-[-0.02em] sm:text-2xl">
                   {c.name}
                 </h3>
-                <p className={`mt-2 text-[13px] leading-snug ${c.tone === "white" ? "text-brand-ink/60" : "text-white/75"}`}>
+                <p className={`mt-1.5 line-clamp-2 text-[12px] leading-snug ${c.tone === "white" ? "text-brand-ink/60" : "text-white/75"}`}>
                   {c.blurb}
                 </p>
-                <ul className={`mt-5 flex flex-wrap gap-1.5 text-[11px] font-medium ${c.tone === "white" ? "" : ""}`}>
-                  {c.items.map((it) => (
-                    <li
-                      key={it}
-                      className={`rounded-md px-2 py-1 ${catChipClass(c.tone)}`}
-                    >
-                      {it}
-                    </li>
-                  ))}
-                </ul>
-              </a>
+                {c.size === "sq" && (
+                  <ul className="mt-auto flex flex-wrap gap-1 pt-2 text-[10px] font-medium">
+                    {c.items.slice(0, 3).map((it) => (
+                      <li key={it} className={`rounded-md px-1.5 py-0.5 ${catChipClass(c.tone)}`}>{it}</li>
+                    ))}
+                  </ul>
+                )}
+              </Link>
             ))}
           </div>
 
-          <div className="mt-12 flex justify-center">
-            <a
-              href="#enter"
-              className="rounded-full bg-white px-6 py-3 text-[13px] font-semibold text-brand-ink hover:bg-white/90"
-            >
-              See all 12,480 live opportunities →
-            </a>
-          </div>
+          {/* Justified full-width rectangle */}
+          <Link
+            to="/deals"
+            className="mt-8 flex w-full flex-col items-start justify-between gap-4 rounded-2xl bg-brand p-8 text-white transition-transform hover:-translate-y-0.5 sm:flex-row sm:items-center"
+          >
+            <div>
+              <div className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/70">
+                One feed · Every opportunity
+              </div>
+              <div className="mt-2 text-2xl font-black tracking-[-0.02em] sm:text-3xl">
+                See all 12,480 live opportunities across India →
+              </div>
+            </div>
+            <span className="rounded-full bg-white px-6 py-3 text-[13px] font-semibold text-brand-ink">
+              Open the feed
+            </span>
+          </Link>
         </div>
       </section>
 
